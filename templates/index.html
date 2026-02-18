@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ name }} - Portfolio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_chat.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar / Profile Section -->
+        <aside class="profile-section">
+            <div class="profile-content">
+                <div class="avatar-placeholder">
+                    <span>{{ name[0] }}</span>
+                </div>
+                <h1>{{ name }}</h1>
+                <h2>{{ role }}</h2>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> {{ contact.address }}</p>
+                    <p><i class="fas fa-envelope"></i> {{ contact.email }}</p>
+                    <p><i class="fas fa-phone"></i> {{ contact.phone }}</p>
+                    <p><i class="fas fa-globe"></i> <a href="http://{{ contact.website }}" target="_blank">{{
+                            contact.website }}</a></p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Grid -->
+        <main class="main-content">
+            <div class="grid-container">
+                <!-- Objective Card -->
+                <div class="card objective-card">
+                    <h3><i class="fas fa-bullseye"></i> Objective</h3>
+                    <p>{{ objective }}</p>
+                </div>
+
+                <!-- Skills Card -->
+                <div class="card skills-card">
+                    <h3><i class="fas fa-tools"></i> Skills</h3>
+                    <div class="skills-list">
+                        {% for skill in skills %}
+                        <span class="skill-tag">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Experience / Highlights Card -->
+                <div class="card experience-card">
+                    <h3><i class="fas fa-briefcase"></i> Experience Highlight</h3>
+                    {% for exp in experience %}
+                    <div class="experience-item">
+                        <h4>{{ exp.title }}</h4>
+                        <p>{{ exp.desc }}</p>
+                    </div>
+                    {% endfor %}
+                    <div class="references">
+                        <strong>References:</strong> {{ references }}
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- Chat Widget -->
+        <button id="chat-toggle" class="chat-toggle-btn">
+            <i class="fas fa-comment-dots"></i>
+        </button>
+
+        <div id="chat-widget" class="chat-widget">
+            <div class="chat-header">
+                <h3><i class="fas fa-robot"></i> Assistant</h3>
+                <button id="close-chat" class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="chat-messages" class="chat-messages">
+                <div class="message bot">
+                    <div class="message-content">Hello! I'm Tonnie's AI assistant. Ask me anything about his portfolio.
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type a message...">
+                <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+
+        <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+
+</html>
